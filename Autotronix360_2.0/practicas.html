@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autotronix360º - Prácticas</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Autotronix360º</h2>
+            <p id="userName">Usuario</p>
+            <p id="userRole" class="role-badge">Rol</p>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-block" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1>Registro de Prácticas</h1>
+        </header>
+        
+        <div class="page-actions">
+            <button class="btn btn-primary" id="addPracticaBtn" style="display:none;">
+                + Nueva Práctica
+            </button>
+        </div>
+        
+        <div class="practicas-grid" id="practicasGrid">
+            <!-- Prácticas dinámicas -->
+        </div>
+    </div>
+    
+    <!-- Modal para agregar/editar práctica -->
+    <div id="practicaModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closePracticaModal()">&times;</span>
+            <h2 id="modalTitle">Registrar Nueva Práctica</h2>
+            <form id="practicaForm">
+                <input type="hidden" id="practicaId">
+                
+                <div class="form-group">
+                    <label for="nombre_practica">Nombre de la Práctica *</label>
+                    <input type="text" id="nombre_practica" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="grupo">Grupo *</label>
+                        <input type="text" id="grupo" required placeholder="Ej: 4AV, 5BV">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha">Fecha *</label>
+                        <input type="date" id="fecha" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="hora">Hora *</label>
+                        <input type="time" id="hora" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="docente_nombre">Docente *</label>
+                        <input type="text" id="docente_nombre" readonly 
+                               style="background-color: #f5f5f5;">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Materiales Utilizados</label>
+                    <div id="materialesContainer">
+                        <div class="material-item">
+                            <select class="material-select" required>
+                                <option value="">Seleccionar material...</option>
+                            </select>
+                            <input type="number" class="material-cantidad" min="1" placeholder="Cantidad" required>
+                            <button type="button" class="btn btn-danger btn-sm" onclick="removeMaterial(this)">-</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="addMaterialRow()">+ Agregar Material</button>
+                </div>
+                
+                <div class="form-group">
+                    <label>Imágenes de Referencia</label>
+                    <input type="file" id="imagenes" multiple accept="image/*">
+                    <div id="imagenesPreview" class="imagenes-preview"></div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePracticaModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Práctica</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para ver práctica completa -->
+    <div id="viewPracticaModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeViewModal()">&times;</span>
+            <div id="practicaViewContent">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="exportarPDF()">📄 Exportar PDF</button>
+                <button class="btn btn-success" onclick="enviarWhatsApp()">📱 Enviar por WhatsApp</button>
+                <button class="btn btn-info" onclick="enviarEmail()">✉️ Enviar por Email</button>
+                <button class="btn btn-secondary" onclick="closeViewModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/practicas.js"></script>
+</body>
+</html>
+
+

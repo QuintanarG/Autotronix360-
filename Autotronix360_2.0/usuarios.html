@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autotronix360º - Gestión de Usuarios</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Autotronix360º</h2>
+            <p id="userName">Usuario</p>
+            <p id="userRole" class="role-badge">Rol</p>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-block" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1>Gestión de Usuarios</h1>
+        </header>
+        
+        <div class="page-actions">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre o correo...">
+                <select id="filterRol">
+                    <option value="">Todos los roles</option>
+                    <option value="ADMIN_SENIOR">Admin Senior</option>
+                    <option value="CASETERO">Casetero</option>
+                    <option value="JEFE_CASETEROS">Jefe Caseteros</option>
+                    <option value="DOCENTE">Docente</option>
+                    <option value="DIRECTOR">Director</option>
+                </select>
+                <select id="filterEstado">
+                    <option value="">Todos</option>
+                    <option value="true">Activos</option>
+                    <option value="false">Inactivos</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="addUsuarioBtn">
+                + Agregar Usuario
+            </button>
+        </div>
+        
+        <div class="table-container">
+            <table class="data-table" id="usuariosTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuariosBody">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal para agregar/editar usuario -->
+    <div id="usuarioModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Agregar Nuevo Usuario</h2>
+            <form id="usuarioForm">
+                <input type="hidden" id="usuarioId">
+                
+                <div class="form-group">
+                    <label for="nombre_completo">Nombre Completo *</label>
+                    <input type="text" id="nombre_completo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="correo_usuario">Correo Institucional *</label>
+                    <input type="email" id="correo_usuario" required 
+                           placeholder="usuario@escuela.edu.mx">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password_usuario">Contraseña *</label>
+                    <input type="password" id="password_usuario" required 
+                           placeholder="Mínimo 6 caracteres">
+                    <small style="color: #666;">La contraseña se guardará en texto plano (solo para prototipo)</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="rol_usuario">Rol *</label>
+                    <select id="rol_usuario" required>
+                        <option value="">Seleccionar rol...</option>
+                        <option value="1" data-rol="ADMIN_SENIOR">Admin Senior</option>
+                        <option value="2" data-rol="CASETERO">Casetero</option>
+                        <option value="3" data-rol="JEFE_CASETEROS">Jefe Caseteros</option>
+                        <option value="4" data-rol="DOCENTE">Docente</option>
+                        <option value="5" data-rol="DIRECTOR">Director</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="activo_usuario" checked> 
+                        Usuario Activo
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Usuario</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/usuarios.js"></script>
+</body>
+</html>
+

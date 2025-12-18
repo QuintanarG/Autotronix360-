@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autotronix360º - Inventario</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Autotronix360º</h2>
+            <p id="userName">Usuario</p>
+            <p id="userRole" class="role-badge">Rol</p>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-block" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1>Gestión de Inventario</h1>
+        </header>
+        
+        <div class="page-actions">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por código, nombre...">
+                <select id="filterType">
+                    <option value="">Todos los tipos</option>
+                    <option value="HERRAMIENTA">Herramientas</option>
+                    <option value="INSUMO">Insumos</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="addItemBtn" style="display:none;">
+                + Agregar Item
+            </button>
+            <button class="btn btn-secondary" id="scanBtn">
+                📷 Escanear Código
+            </button>
+        </div>
+        
+        <div class="table-container">
+            <table class="data-table" id="inventarioTable">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Cantidad</th>
+                        <th>Unidad</th>
+                        <th>Estado</th>
+                        <th>Ubicación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="inventarioBody">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal para agregar/editar item -->
+    <div id="itemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">Agregar Item al Inventario</h2>
+            <form id="itemForm">
+                <input type="hidden" id="itemId">
+                
+                <div class="form-group">
+                    <label for="codigo">Código *</label>
+                    <input type="text" id="codigo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre *</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tipo">Tipo *</label>
+                    <select id="tipo" required>
+                        <option value="HERRAMIENTA">Herramienta</option>
+                        <option value="INSUMO">Insumo</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad *</label>
+                        <input type="number" id="cantidad" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="unidad_medida">Unidad de Medida</label>
+                        <input type="text" id="unidad_medida" placeholder="pz, kg, L, etc.">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="estado">Estado</label>
+                    <select id="estado">
+                        <option value="DISPONIBLE">Disponible</option>
+                        <option value="EN_USO">En Uso</option>
+                        <option value="MANTENIMIENTO">Mantenimiento</option>
+                        <option value="BAJA">Baja</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ubicacion">Ubicación</label>
+                    <input type="text" id="ubicacion" placeholder="Estante, gaveta, etc.">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal para escanear código -->
+    <div id="scanModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeScanModal()">&times;</span>
+            <h2>Escanear Código QR/Código de Barras</h2>
+            <div id="scannerContainer">
+                <video id="scannerVideo" width="100%" autoplay></video>
+                <canvas id="scannerCanvas" style="display:none;"></canvas>
+            </div>
+            <p id="scanResult"></p>
+            <button class="btn btn-secondary" onclick="closeScanModal()">Cerrar</button>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/inventario.js"></script>
+</body>
+</html>
+
+

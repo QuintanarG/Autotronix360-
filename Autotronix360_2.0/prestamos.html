@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autotronix360º - Préstamos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>Autotronix360º</h2>
+            <p id="userName">Usuario</p>
+            <p id="userRole" class="role-badge">Rol</p>
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+        <div class="sidebar-footer">
+            <button class="btn btn-secondary btn-block" id="logoutBtn">Cerrar Sesión</button>
+        </div>
+    </div>
+    
+    <div class="main-content">
+        <header class="top-header">
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <h1>Préstamos y Devoluciones</h1>
+        </header>
+        
+        <div class="page-actions">
+            <button class="btn btn-primary" id="addPrestamoBtn" style="display:none;">
+                + Nuevo Préstamo
+            </button>
+            <select id="filterEstado">
+                <option value="">Todos los estados</option>
+                <option value="PRESTADO">Prestados</option>
+                <option value="DEVUELTO">Devueltos</option>
+            </select>
+        </div>
+        
+        <div class="table-container">
+            <table class="data-table" id="prestamosTable">
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Herramienta/Insumo</th>
+                        <th>Docente</th>
+                        <th>Casetero</th>
+                        <th>Cantidad</th>
+                        <th>Fecha Préstamo</th>
+                        <th>Fecha Devolución</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="prestamosBody">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Modal para nuevo préstamo -->
+    <div id="prestamoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePrestamoModal()">&times;</span>
+            <h2>Registrar Préstamo</h2>
+            <form id="prestamoForm">
+                <input type="hidden" id="prestamoId">
+                
+                <div class="form-group">
+                    <label for="inventarioSelect">Herramienta/Insumo *</label>
+                    <select id="inventarioSelect" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="docenteSelect">Docente *</label>
+                    <select id="docenteSelect" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cantidadPrestamo">Cantidad *</label>
+                    <input type="number" id="cantidadPrestamo" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaPrestamo">Fecha de Préstamo *</label>
+                    <input type="date" id="fechaPrestamo" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePrestamoModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Préstamo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/roles.js"></script>
+    <script src="js/prestamos.js"></script>
+</body>
+</html>
+
+
